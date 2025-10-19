@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Payment</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styles specific to payment page */
+        .payment-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .bill-summary {
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 500px;
+        }
+        .bill-summary h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .bill-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        .bill-item:last-of-type {
+            border-bottom: none;
+        }
+        .bill-item span {
+            color: #555;
+        }
+        .bill-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 2px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-page">
+        <div class="bill-summary">
+            <h2>Order Summary</h2>
+            
+            <div class="bill-item">
+                <span>Sony Alpha a7 IV</span>
+                <strong>$2499.00</strong>
+            </div>
+            <div class="bill-item">
+                <span>Shipping</span>
+                <strong>$0.00</strong>
+            </div>
+            <div class="bill-item">
+                <span>Tax (5%)</span>
+                <strong>$124.95</strong>
+            </div>
+            
+            <div class="bill-total">
+                <span>Total Amount</span>
+                <span>$2623.95</span>
+            </div>
+
+            <button id="rzp-button" class="btn" style="margin-top: 2rem;">Pay with Razorpay</button>
+        </div>
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
+    <script>
+        // 2. Define payment options
+        var options = {
+            "key": "rzp_test_RVEuIDUB4s3oJQ", // <-- Replace with your Razorpay Key ID
+            "amount": "262395", // Amount in paise (2623.95 * 100)
+            "currency": "INR", // Or "INR"
+            "name": "SnapShot Cameras",
+            "description": "Payment for Sony Alpha a7 IV",
+            "image": "httpsimg.icons8.com/ios-filled/50/000000/camera.png", // A logo URL
+            "order_id": "", // This should be generated from your server
+            "handler": function (response){
+                // This function runs on payment success
+                alert ("Payment Successful! Payment ID: " + response.razorpay_payment_id);
+                // Here you would redirect to a 'success.php' page
+                // window.location.href = 'payment_verify.php?payment_id=' + response.razorpay_payment_id;
+            },
+            "prefill": {
+                "name": "Test Customer",
+                "email": "customer@example.com",
+                "contact": "9999999999"
+            },
+            "theme": {
+                "color": "#007aff"
+            }
+        };
+
+        // 3. Initialize Razorpay
+        var rzp = new Razorpay(options);
+
+        // 4. Attach click event to the button
+        document.getElementById('rzp-button').onclick = function(e){
+            rzp.open();
+            e.preventDefault();
+        }
+    </script>
+</body>
+</html>

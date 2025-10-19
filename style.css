@@ -1,0 +1,542 @@
+/* General Styles */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* --- Login Page Styles [cite: 16] --- */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-form {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-form h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box; /* Important for padding to work correctly */
+}
+
+.btn {
+    width: 100%;
+    padding: 0.85rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #007aff;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #005ecb;
+}
+
+.error-message {
+    color: #d93025;
+    background: #fbeae9;
+    border: 1px solid #d93025;
+    padding: 0.75rem;
+    border-radius: 4px;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* --- Dashboard Styles [cite: 17] --- */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #1c2536;
+    color: #fff;
+    padding: 1.5rem;
+    flex-shrink: 0;
+}
+
+.sidebar h3 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.sidebar p {
+    text-align: center;
+    border-bottom: 1px solid #444;
+    padding-bottom: 1rem;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 0.8rem 1rem;
+    color: #e0e0e0;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background-color: #2a3b55;
+    color: #fff;
+}
+
+.dashboard-content {
+    flex-grow: 1;
+    padding: 2rem;
+    background-color: #f4f7f6;
+}
+
+.dashboard-content header {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-content header h2 {
+    margin: 0;
+    color: #333;
+}
+
+.records-container {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.records-container h3 {
+    margin-top: 0;
+}
+
+.records-container ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+/* --- Responsive Design (Media Query) --- */
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    
+    .sidebar h3, .sidebar p {
+        text-align: left;
+    }
+
+    .dashboard-content {
+        padding: 1.5rem;
+    }
+}
+.success-message {
+    color: #155724;
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    padding: 0.75rem;
+    border-radius: 4px;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+/* --- Header & Navigation --- */
+.main-header {
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #333;
+}
+
+.main-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.main-nav li {
+    margin-left: 1.5rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: #007aff;
+}
+
+.main-nav .btn-cart {
+    background-color: #007aff;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+}
+
+.main-nav .btn-cart:hover {
+    background-color: #005ecb;
+    color: #fff;
+}
+
+/* --- General Page Styles --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.page-content {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* --- Product Grid --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    font-size: 1.25rem;
+    margin: 1rem 1rem 0.5rem 1rem;
+    color: #333;
+}
+
+.product-desc {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0 1rem 1rem 1rem;
+    flex-grow: 1;
+}
+
+.product-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #007aff;
+    margin: 0 1rem 1rem 1rem;
+}
+
+.product-card .btn {
+    margin: 0 1rem 1rem 1rem;
+    text-align: center;
+}
+
+/* --- Cart & Checkout Styles --- */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.cart-table th, .cart-table td {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    text-align: left;
+}
+
+.cart-table th {
+    background: #f9f9f9;
+}
+
+.cart-table td a {
+    color: #d93025;
+    text-decoration: none;
+}
+.cart-table td a:hover {
+    text-decoration: underline;
+}
+
+.cart-summary {
+    text-align: right;
+}
+
+.cart-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 0.85rem 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #f4f4f4;
+    color: #555;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+.btn-secondary:hover {
+    background: #e0e0e0;
+}
+
+/* Bill Summary (from payment.html) */
+.bill-summary {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+.bill-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eee;
+}
+.bill-item:last-of-type {
+    border-bottom: none;
+}
+.bill-item span {
+    color: #555;
+}
+.bill-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding-top: 1rem;
+    margin-top: 1rem;
+    border-top: 2px solid #333;
+}
+/* --- Add this to the end of style.css --- */
+
+/* --- Modal Styles --- */
+.modal-overlay {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 800px;
+    position: relative;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-close {
+    color: #aaa;
+    position: absolute;
+    right: 15px;
+    top: 5px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-close:hover,
+.modal-close:focus {
+    color: #333;
+}
+
+.modal-body {
+    display: flex;
+    padding: 2.5rem;
+    gap: 2rem;
+}
+
+.modal-body img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.modal-details {
+    flex: 1;
+}
+
+.modal-details h2 {
+    margin-top: 0;
+}
+
+.modal-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #007aff;
+    margin: 1rem 0;
+}
+
+.modal-details .btn {
+    margin-top: 1rem;
+    display: inline-block;
+}
+
+/* Modal animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive styles for modal */
+@media (max-width: 768px) {
+    .modal-body {
+        flex-direction: column;
+        padding: 1.5rem;
+    }
+    .modal-body img {
+        width: 100%;
+        height: 250px;
+    }
+    .modal-details .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+/* --- Styles for Dashboard Tables & Profile --- */
+
+/* This styles the history table */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+    background: #fff;
+    font-size: 0.95rem;
+}
+
+.cart-table th, .cart-table td {
+    border: 1px solid #ddd;
+    padding: 0.75rem 1rem;
+    text-align: left;
+}
+
+.cart-table th {
+    background: #f9f9f9;
+}
+
+/* This styles the profile view */
+.profile-view .form-group {
+    margin-bottom: 1rem;
+}
+.profile-view .form-group label {
+    font-weight: 600;
+    color: #555;
+    display: block;
+}
+.profile-view .form-group p {
+    background: #f4f4f4;
+    padding: 0.75rem;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    margin: 0.5rem 0 0 0;
+}
+/* --- Card Clickable Style --- */
+/* (This applies to the .product-card you already have) */
+.product-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card-clickable:hover {
+    cursor: pointer;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.07);
+}
